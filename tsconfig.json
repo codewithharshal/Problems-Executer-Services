@@ -10,6 +10,7 @@
         "strict": true,
         "esModuleInterop": true,
         "forceConsistentCasingInFileNames": true,
+        "allowSyntheticDefaultImports": true,
 
         "noImplicitAny": true,
         "strictNullChecks": true,
