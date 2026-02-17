@@ -1,10 +1,10 @@
 {
     "name": "backend-problme-executer-service",
     "version": "1.0.0",
-    "main": "index.js",
+    "main": "dist/index.js",
     "type": "module",
     "scripts": {
-        "lint": "eslint . --ext .ts",
+        "lint": "eslint src/**/*.ts",
         "format": "prettier --write .",
         "build": "npx tsc",
         "watch": "npx tsc -w",

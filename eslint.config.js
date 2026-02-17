@@ -1,13 +1,15 @@
 import js from '@eslint/js';
-import ts from '@typescript-eslint/eslint-plugin';
+import tsPlugin from '@typescript-eslint/eslint-plugin';
 import tsParser from '@typescript-eslint/parser';
-import prettier from 'eslint-plugin-prettier';
+import prettierPlugin from 'eslint-plugin-prettier';
+import prettierConfig from 'eslint-config-prettier';
 
 export default [
     {
         ignores: ['node_modules', 'dist'],
     },
     js.configs.recommended,
+    prettierConfig,
     {
         files: ['src/**/*.ts'],
         languageOptions: {
@@ -16,25 +18,28 @@ export default [
                 process: 'readonly',
                 console: 'readonly',
             },
+            parserOptions: {
+                ecmaVersion: 'latest',
+                sourceType: 'module',
+            },
         },
         plugins: {
-            '@typescript-eslint': ts,
-            prettier,
+            '@typescript-eslint': tsPlugin,
+            prettier: prettierPlugin,
         },
         rules: {
-            indent: ['error', 4],
-            quotes: ['error', 'single'],
-            semi: ['error', 'always'],
-            'linebreak-style': ['error', 'unix'],
-            eqeqeq: ['error', 'always'],
-            'max-len': ['error', { code: 100 }],
+            ...tsPlugin.configs.recommended.rules,
             'prettier/prettier': [
                 'error',
                 {
                     singleQuote: true,
                     semi: true,
+                    endOfLine: 'auto',
                 },
             ],
+            'no-console': 'off', // specific rule example, adjust as needed or keep defaults
+             // Explicitly re-enable or adjust specific rules if needed, 
+             // but rely on prettier for formatting
         },
     },
 ];

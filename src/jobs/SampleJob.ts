@@ -9,8 +9,12 @@ export default class SampleJob implements IJob {
         this.payload = payload;
     }
 
-    handle = () => {
+    handle = (job?: Job) => {
         console.log('Handler of the job called');
+        console.log(this.payload);
+        if (job) {
+            console.log(job.name, job.id, job.data);
+        }
     };
 
     failed = (job?: Job) => {
