@@ -8,6 +8,10 @@ import bullBoardAdapter from './config/bullBoardConfig.js';
 
 const app: Express = express();
 
+app.use(express.json());
+app.use(express.text());
+app.use(express.urlencoded({ extended: true }));
+
 app.use('/api', apiRouter);
 app.use('/ui', bullBoardAdapter.getRouter());
 
