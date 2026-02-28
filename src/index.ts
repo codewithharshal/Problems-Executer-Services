@@ -6,7 +6,9 @@ import SampleWorker from './workers/SampleWorker.js';
 
 import bullBoardAdapter from './config/bullBoardConfig.js';
 
-import runPythonContainer from './containers/runPythonDockerContainer.js';
+import runJavaContainer from './containers/runJavaDockerContainer.js';
+// import runPythonContainer from './containers/runPythonDockerContainer.js';
+// import runCppContainer from './containers/runCppDockerContainer.js';
 
 const app: Express = express();
 
@@ -23,15 +25,24 @@ app.listen(serverConfig.PORT, () => {
 
     SampleWorker('SampleQueue');
 
-    const code = `x = input()
-y = input()
-print("value of x is", x)
-print("value of y is", y)
-`;
+    const code = `import java.util.Scanner;
 
-    const inputCase = `100
-200
-`;
+public class Main {
+    public static void main(String[] args) {
 
-    runPythonContainer(code, inputCase);
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("Enter a number: ");
+        int n = sc.nextInt();
+
+        for (int i = 1; i <= n; i++) {
+            System.out.println(i);
+        }
+
+        sc.close();
+    }
+}`;
+    const testCase = `10`;
+
+    runJavaContainer(code, testCase);
 });

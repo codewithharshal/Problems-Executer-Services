@@ -1,10 +1,11 @@
 import { PYTHON_IMAGE } from '../utils/constants.js';
 import createContainer from './containerFactory.js';
 import decodeDockerStream from './dockerHelper.js';
+import pullImage from './pullImage.js';
 
 async function runPythonContainer(code: string, inputTestCase: string) {
     const rawLogBuffer: Buffer[] = [];
-
+    await pullImage(PYTHON_IMAGE);
     console.log('Initialising a new python docker container');
     const runCommand = `echo '${code.replace(/'/g, `'\\"`)}' > test.py && echo '${inputTestCase.replace(/'/g, `'\\"`)}' | python3 test.py`;
     console.log(runCommand);
