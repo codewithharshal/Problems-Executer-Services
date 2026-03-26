@@ -10,6 +10,9 @@ async function createContainer(ImageName: string, cmdExecutable: string[]) {
         AttachStdout: true,
         AttachStderr: true,
         Tty: false,
+        HostConfig: {
+            Memory: 1024 * 1024 * 1024, //2GB
+        },
         OpenStdin: true,
     });
 

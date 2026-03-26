@@ -5,13 +5,18 @@ import decodeDockerStream from './dockerHelper.js';
 import pullImage from './pullImage.js';
 
 class CppExecutor implements CodeExecutorStrategy {
-    async execute(code: string, inputTestCase: string): Promise<ExecutionResponse> {
+    async execute(
+        code: string,
+        inputTestCase: string,
+        outputCase: string
+    ): Promise<ExecutionResponse> {
         const rawLogBuffer: Buffer[] = [];
 
         await pullImage(CPP_IMAGE);
         console.log('Initialising a new Cpp docker container');
+        console.log(code, inputTestCase, outputCase);
 
-        const runCommand = `echo '${code.replace(/'/g, `'\\"`)}' > main.cpp && g++ main.cpp -o main && echo '${inputTestCase.replace(/'/g, `'\\"`)}' | ./main`;
+        const runCommand = `echo '${code.replace(/'/g, `'\\'"`)}' > main.cpp && g++ main.cpp -o main && echo '${inputTestCase.replace(/'/g, `'\\"`)}' | ./main`;
         console.log(runCommand);
         const cppDockerContainer = await createContainer(CPP_IMAGE, ['/bin/sh', '-c', runCommand]);
 

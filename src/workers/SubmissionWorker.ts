@@ -8,10 +8,11 @@ export default function SubmissionWorker(queueName: string) {
         queueName,
         async (job: Job) => {
             console.log('Sample job worker kicking', job);
-            if (job.name === 'SampleJob') {
+            if (job.name === 'SubmissionJob') {
                 const submissionJobInstance = new SubmissionJob(job.data);
 
                 submissionJobInstance.handle(job);
+                console.log('Calling job handler');
 
                 return true;
             }

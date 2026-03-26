@@ -5,12 +5,18 @@ import decodeDockerStream from './dockerHelper.js';
 import pullImage from './pullImage.js';
 
 class JavaExecutor implements CodeExecutorStrategy {
-    async execute(code: string, inputTestCase: string): Promise<ExecutionResponse> {
+    async execute(
+        code: string,
+        inputTestCase: string,
+        outputCase: string
+    ): Promise<ExecutionResponse> {
         const rawLogBuffer: Buffer[] = [];
 
         await pullImage(JAVA_IMAGE);
 
         console.log('Initialising a new java docker container');
+        console.log(code, inputTestCase, outputCase);
+        console.log(`Code received is \n ${code.replace(/'/g, `'\\"`)}`);
         const runCommand = `echo '${code.replace(/'/g, `'\\"`)}' > Main.java && javac Main.java && echo '${inputTestCase.replace(/'/g, `'\\"`)} | java Main'`;
 
         console.log(runCommand);
@@ -38,8 +44,14 @@ class JavaExecutor implements CodeExecutorStrategy {
 
         try {
             const codeResponse: string = await this.fetchDecodedStream(loggerStream, rawLogBuffer);
-            return { output: codeResponse, status: 'COMPLETED' };
+            if (codeResponse.trim() === outputCase.trim()) {
+                return { output: codeResponse, status: 'SUCCESS' };
+            }
         } catch (error) {
+            console.log('Error occurred', error);
+            if (error === 'TLE') {
+                await JavaDockerContainer.kill();
+            }
             return { output: error as string, status: 'ERROR' };
         } finally {
             await JavaDockerContainer.remove();
@@ -52,7 +64,12 @@ class JavaExecutor implements CodeExecutorStrategy {
     ): Promise<string> {
         // TODO: May be moved to the docker helper util
         return new Promise((res, rej) => {
+            const timeout = setTimeout(() => {
+                console.log('Timer Called');
+                rej('TLE');
+            }, 2000);
             loggerStream.on('end', () => {
+                clearTimeout(timeout);
                 console.log(rawLogBuffer);
                 const completeBuffer = Buffer.concat(rawLogBuffer);
                 const decodedStream = decodeDockerStream(completeBuffer);
