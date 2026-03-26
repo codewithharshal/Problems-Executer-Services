@@ -1,17 +1,17 @@
 import { Job, Worker } from 'bullmq';
 
 import redisConfig from '../config/redisConfig.js';
-import SampleJob from '../jobs/SampleJob.js';
+import SubmissionJob from '../jobs/SubmissionJob.js';
 
-export default function SampleWorker(queueName: string) {
+export default function SubmissionWorker(queueName: string) {
     new Worker(
         queueName,
         async (job: Job) => {
             console.log('Sample job worker kicking', job);
             if (job.name === 'SampleJob') {
-                const sampleJobInstance = new SampleJob(job.data);
+                const submissionJobInstance = new SubmissionJob(job.data);
 
-                sampleJobInstance.handle(job);
+                submissionJobInstance.handle(job);
 
                 return true;
             }

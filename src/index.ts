@@ -2,13 +2,11 @@ import express, { Express } from 'express';
 import serverConfig from './config/serverConfig.js';
 
 import apiRouter from './routes/index.js';
-import SampleWorker from './workers/SampleWorker.js';
 
 import bullBoardAdapter from './config/bullBoardConfig.js';
-
-import runJavaContainer from './containers/runJavaDockerContainer.js';
-// import runPythonContainer from './containers/runPythonDockerContainer.js';
-// import runCppContainer from './containers/runCppDockerContainer.js';
+import SubmissionWorker from './workers/SubmissionWorker.js';
+import { submission_queue } from './utils/constants.js';
+import submissionQueueProducer from './producers/submissionQueueProducer.js';
 
 const app: Express = express();
 
@@ -22,27 +20,24 @@ app.use('/ui', bullBoardAdapter.getRouter());
 app.listen(serverConfig.PORT, () => {
     console.log(`Server started at http://localhost:${serverConfig.PORT}`);
     console.log(`BullBoard dashboard running on: http://localhost:${serverConfig.PORT}/ui`);
+    SubmissionWorker(submission_queue);
 
-    SampleWorker('SampleQueue');
-
-    const code = `import java.util.Scanner;
-
-public class Main {
-    public static void main(String[] args) {
-
-        Scanner sc = new Scanner(System.in);
-
-        System.out.print("Enter a number: ");
-        int n = sc.nextInt();
-
-        for (int i = 1; i <= n; i++) {
-            System.out.println(i);
-        }
-
-        sc.close();
+    const userCode = `
+    #include<iostream>
+    using namespace std;
+    int main(){
+        int n;
+        cin >> n;
+        cout << "Working";
     }
-}`;
-    const testCase = `10`;
+    `;
+    const inputCase = `10`;
 
-    runJavaContainer(code, testCase);
+    submissionQueueProducer({
+        '1234': {
+            language: 'CPP',
+            inputCase,
+            userCode,
+        },
+    });
 });

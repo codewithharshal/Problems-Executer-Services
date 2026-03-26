@@ -2,13 +2,13 @@ import { createBullBoard } from '@bull-board/api';
 import { BullMQAdapter } from '@bull-board/api/bullMQAdapter';
 import { ExpressAdapter } from '@bull-board/express';
 
-import sampleQueue from '../queues/sampleQueue.js';
+import submissionQueue from '../queues/submissionQueue.js';
 
 const serverAdapter = new ExpressAdapter();
 serverAdapter.setBasePath('/ui');
 
 createBullBoard({
-    queues: [new BullMQAdapter(sampleQueue)],
+    queues: [new BullMQAdapter(submissionQueue)],
     serverAdapter,
 });
 
