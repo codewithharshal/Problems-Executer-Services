@@ -17,10 +17,14 @@ export default class SampleJob implements IJob {
         console.log(this.payload);
         if (job) {
             const key = Object.keys(this.payload)[0];
-            const codeLanguage = this.payload[key].language;
-            const code = this.payload[key].code;
-            const inputTestCase = this.payload[key].inputCase;
-            const outputTestCase = this.payload[key].output;
+            const submission = this.payload[key];
+            if (!submission) {
+                throw new Error(`Invalid submission payload for key: ${key}`);
+            }
+            const codeLanguage = submission.language!;
+            const code = submission.code;
+            const inputTestCase = submission.inputCase ?? '';
+            const outputTestCase = submission.output ?? '';
 
             const strategy = createExecutor(codeLanguage);
             if (strategy != null) {

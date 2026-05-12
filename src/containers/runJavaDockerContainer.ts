@@ -34,10 +34,9 @@ class JavaExecutor implements CodeExecutorStrategy {
             stdout: true,
             stderr: true,
             timestamps: false,
-            follow: true, // whether the logs are streamed or returned as a string
+            follow: true,
         });
 
-        // Attach events on the stream objects to start and stop reading
         loggerStream.on('data', (chunk) => {
             rawLogBuffer.push(chunk);
         });
@@ -47,6 +46,7 @@ class JavaExecutor implements CodeExecutorStrategy {
             if (codeResponse.trim() === outputCase.trim()) {
                 return { output: codeResponse, status: 'SUCCESS' };
             }
+            return { output: codeResponse, status: 'ERROR' };
         } catch (error) {
             console.log('Error occurred', error);
             if (error === 'TLE') {

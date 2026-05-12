@@ -1,6 +1,8 @@
 export type SubmissionPayload = {
+    submissionId: string;
     code: string;
     language: string;
-    inputCase: string;
-    output: string;
+    testCases?: Array<{ input: string; output: string }>;
+    inputCase?: string;
+    output?: string;
 };

@@ -32,7 +32,9 @@
     },
     "dependencies": {
         "@bull-board/express": "^6.18.2",
+        "@types/axios": "^0.9.36",
         "@types/dockerode": "^4.0.1",
+        "axios": "^1.15.0",
         "bullmq": "^5.68.0",
         "concurrently": "^9.2.1",
         "dockerode": "^4.0.9",

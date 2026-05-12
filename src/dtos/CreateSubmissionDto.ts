@@ -1,7 +1,5 @@
 import { z } from 'zod';
 
-export type CreateSubmissionDto = z.infer<typeof createSubmissionZodSchema>;
-
 export const createSubmissionZodSchema = z
     .object({
         userId: z.string().nonempty(),
@@ -10,3 +8,5 @@ export const createSubmissionZodSchema = z
         language: z.string().nonempty(),
     })
     .strict();
+
+export type CreateSubmissionDto = z.infer<typeof createSubmissionZodSchema>;

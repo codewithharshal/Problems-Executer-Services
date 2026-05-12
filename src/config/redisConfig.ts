@@ -1,5 +1,3 @@
-// import { Redis } from 'ioredis';
-
 import ServerConfig from './serverConfig.js';
 
 const redisConfig = {
@@ -7,7 +5,5 @@ const redisConfig = {
     host: ServerConfig.REDIS_HOST,
     maxRetriesPerRequest: null,
 };
-
-// const redisConnection = new Redis(redisConfig);
 
 export default redisConfig;
