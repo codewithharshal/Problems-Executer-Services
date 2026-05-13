@@ -1,9 +1,5 @@
 export default interface CodeExecutorStrategy {
-    execute(
-        code: string,
-        inputTestCase: string,
-        outputTestCase: string
-    ): Promise<ExecutionResponse>;
+    execute(code: string, inputs: string): Promise<ExecutionResponse>;
 }
 
 export type ExecutionResponse = {

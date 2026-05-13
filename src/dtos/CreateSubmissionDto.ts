@@ -6,6 +6,7 @@ export const createSubmissionZodSchema = z
         problem: z.string().nonempty(),
         code: z.string().nonempty(),
         language: z.string().nonempty(),
+        inputCase: z.string().optional(),
     })
     .strict();
 

@@ -10,12 +10,12 @@ export default async function pullImage(imageName: string) {
                     stream,
                     (err, response) => (err ? rej(err) : res(response)),
                     (event) => {
-                        console.log(event.status);
+                        event.status;
                     }
                 );
             });
         });
     } catch (error) {
-        console.log(error);
+        error;
     }
 }

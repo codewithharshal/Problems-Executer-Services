@@ -1,10 +1,9 @@
 import { NextFunction, Request, Response } from 'express';
 import { StatusCodes } from 'http-status-codes';
-import { ZodSchema } from 'zod/v3';
+import { z } from 'zod';
 
 export const validate =
-    (schema: ZodSchema<any>) => (req: Request, res: Response, next: NextFunction) => {
-        // safeParse returns a result object rather than throwing
+    (schema: z.ZodType<any>) => (req: Request, res: Response, next: NextFunction) => {
         try {
             schema.parse({
                 ...req.body,
@@ -12,7 +11,7 @@ export const validate =
 
             next();
         } catch (error) {
-            console.log(error);
+            error;
             return res.status(StatusCodes.BAD_REQUEST).json({
                 success: false,
                 message: 'Invalid param recived',

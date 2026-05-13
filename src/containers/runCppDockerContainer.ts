@@ -5,24 +5,15 @@ import decodeDockerStream from './dockerHelper.js';
 import pullImage from './pullImage.js';
 
 class CppExecutor implements CodeExecutorStrategy {
-    async execute(
-        code: string,
-        inputTestCase: string,
-        outputCase: string
-    ): Promise<ExecutionResponse> {
+    async execute(code: string, inputs: string): Promise<ExecutionResponse> {
         const rawLogBuffer: Buffer[] = [];
 
         await pullImage(CPP_IMAGE);
-        console.log('Initialising a new Cpp docker container');
-        console.log(code, inputTestCase, outputCase);
 
-        const runCommand = `echo '${code.replace(/'/g, `'\\'"`)}' > main.cpp && g++ main.cpp -o main && echo '${inputTestCase.replace(/'/g, `'\\"`)}' | ./main`;
-        console.log(runCommand);
+        const runCommand = `echo '${code.replace(/'/g, `'\\'"`)}' > main.cpp && g++ main.cpp -o main && echo '${inputs.replace(/'/g, `'\\"`)}' | ./main`;
         const cppDockerContainer = await createContainer(CPP_IMAGE, ['/bin/sh', '-c', runCommand]);
 
         await cppDockerContainer.start();
-
-        console.log('Started the docker container');
 
         const loggerStream = await cppDockerContainer.logs({
             stdout: true,
@@ -51,11 +42,8 @@ class CppExecutor implements CodeExecutorStrategy {
     ): Promise<string> {
         return new Promise((res, rej) => {
             loggerStream.on('end', () => {
-                console.log(rawLogBuffer);
                 const completeBuffer = Buffer.concat(rawLogBuffer);
                 const decodedStream = decodeDockerStream(completeBuffer);
-                console.log(decodedStream);
-                console.log(decodedStream.stdout);
                 if (decodedStream.stderr) {
                     rej(decodedStream.stderr);
                 } else {
